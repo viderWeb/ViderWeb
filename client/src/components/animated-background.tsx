@@ -143,10 +143,16 @@ export function AnimatedBackground() {
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse-slow" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse-slow animation-delay-1000" />
 
-      {shapes.map((shape) => (
+      {shapes.map((shape, index) => (
         <div
           key={shape.id}
-          className="absolute text-primary/20 animate-float-rotate"
+          className={`absolute animate-float-rotate ${
+            index % 3 === 0 
+              ? 'text-primary/40' 
+              : index % 3 === 1 
+                ? 'text-blue-500/35' 
+                : 'text-cyan-400/30'
+          }`}
           style={{
             left: `${shape.x}%`,
             top: `${shape.y}%`,
@@ -167,9 +173,11 @@ export function AnimatedBackground() {
         <rect width="100%" height="100%" fill="url(#grid)" />
       </svg>
 
-      <div className="absolute top-[15%] right-[8%] w-2 h-2 bg-primary/40 rounded-full animate-pulse-dot" />
-      <div className="absolute bottom-[20%] left-[12%] w-3 h-3 bg-accent/50 rounded-full animate-pulse-dot animation-delay-1000" />
-      <div className="absolute top-[60%] right-[20%] w-1.5 h-1.5 bg-primary/30 rounded-full animate-pulse-dot animation-delay-500" />
+      <div className="absolute top-[15%] right-[8%] w-3 h-3 bg-primary/60 rounded-full animate-pulse-dot" />
+      <div className="absolute bottom-[20%] left-[12%] w-4 h-4 bg-blue-500/50 rounded-full animate-pulse-dot animation-delay-1000" />
+      <div className="absolute top-[60%] right-[20%] w-2.5 h-2.5 bg-cyan-400/50 rounded-full animate-pulse-dot animation-delay-500" />
+      <div className="absolute top-[40%] left-[5%] w-2 h-2 bg-primary/50 rounded-full animate-pulse-dot" style={{ animationDelay: '1.5s' }} />
+      <div className="absolute bottom-[35%] right-[10%] w-3 h-3 bg-blue-400/40 rounded-full animate-pulse-dot" style={{ animationDelay: '2s' }} />
     </div>
   );
 }
