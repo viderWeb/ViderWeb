@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { SiReact, SiNodedotjs, SiTailwindcss, SiTypescript, SiPostgresql } from "react-icons/si";
-import { motion, AnimatePresence } from "framer-motion";
 import { AnimatedBackground } from "./animated-background";
 
 const techBadges = [
@@ -18,8 +17,10 @@ const rotatingWords = ["Rapid", "Modern", "Scalable", "Beautiful"];
 
 export function Hero() {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    setIsVisible(true);
     const interval = setInterval(() => {
       setCurrentWordIndex((prev) => (prev + 1) % rotatingWords.length);
     }, 2500);
@@ -33,88 +34,27 @@ export function Hero() {
     }
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  };
-
-  const badgeContainerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.8,
-      },
-    },
-  };
-
-  const badgeVariants = {
-    hidden: { opacity: 0, scale: 0.8, y: 20 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  };
-
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
       <AnimatedBackground />
 
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24"
-      >
+      <div className={`relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
         <div className="text-center max-w-4xl mx-auto">
-          <motion.div variants={itemVariants}>
+          <div className={`transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
             <Badge variant="secondary" className="mb-6 px-4 py-1.5">
               <Sparkles className="w-3.5 h-3.5 mr-2" />
               AI-Powered Web Development
             </Badge>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            variants={itemVariants}
-            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6"
-          >
+          <h1 className={`font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
             <span className="inline-block min-w-[180px] sm:min-w-[220px] md:min-w-[280px]">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={currentWordIndex}
-                  initial={{ opacity: 0, y: 20, rotateX: -90 }}
-                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                  exit={{ opacity: 0, y: -20, rotateX: 90 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className="inline-block text-primary"
-                >
-                  {rotatingWords[currentWordIndex]}
-                </motion.span>
-              </AnimatePresence>
+              <span
+                key={currentWordIndex}
+                className="inline-block text-primary animate-word-rotate"
+              >
+                {rotatingWords[currentWordIndex]}
+              </span>
             </span>{" "}
             Web Development
             <br />
@@ -126,21 +66,15 @@ export function Hero() {
             <span className="bg-gradient-to-r from-primary/80 to-accent bg-clip-text text-transparent">
               Modern Stack
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            variants={itemVariants}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8"
-          >
+          <p className={`text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 transition-all duration-700 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
             Transform your ideas into stunning, functional websites. 
             I build portfolio sites, business websites, e-commerce solutions, 
             and custom web applications with modern technologies and AI-assisted development.
-          </motion.p>
+          </p>
 
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
-          >
+          <div className={`flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 transition-all duration-700 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
             <Button
               size="lg"
               className="px-8 gap-2 group"
@@ -159,47 +93,28 @@ export function Hero() {
             >
               Get Started
             </Button>
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={badgeContainerVariants}
-            initial="hidden"
-            animate="visible"
-            className="flex flex-wrap items-center justify-center gap-4 md:gap-6"
-          >
+          <div className={`flex flex-wrap items-center justify-center gap-4 md:gap-6 transition-all duration-700 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
             {techBadges.map((tech, index) => (
-              <motion.div
+              <div
                 key={tech.label}
-                variants={badgeVariants}
-                whileHover={{ scale: 1.05, y: -2 }}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-card border border-card-border"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-card border border-card-border hover:scale-105 hover:-translate-y-0.5 transition-transform"
+                style={{ transitionDelay: `${600 + index * 100}ms` }}
               >
                 <tech.icon className="w-5 h-5 text-muted-foreground" />
                 <span className="text-sm font-medium">{tech.label}</span>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex items-start justify-center p-2"
-        >
-          <motion.div
-            animate={{ opacity: [0.5, 1, 0.5], scaleY: [1, 0.6, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            className="w-1.5 h-3 bg-muted-foreground/50 rounded-full"
-          />
-        </motion.div>
-      </motion.div>
+      <div className={`absolute bottom-8 left-1/2 -translate-x-1/2 transition-all duration-700 delay-700 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
+        <div className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex items-start justify-center p-2 animate-bounce">
+          <div className="w-1.5 h-3 bg-muted-foreground/50 rounded-full" />
+        </div>
+      </div>
     </section>
   );
 }
