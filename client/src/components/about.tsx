@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Award, GraduationCap, Briefcase, Target } from "lucide-react";
+import profileImage from "@assets/stock_images/professional_male_bu_12cc9df7.jpg";
 
 const credentials = [
   {
@@ -73,15 +74,13 @@ export function About() {
 
           <div className="order-1 lg:order-2 flex justify-center">
             <div className="relative">
-              <div className="w-64 h-64 md:w-80 md:h-80 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                <div className="w-56 h-56 md:w-72 md:h-72 rounded-xl bg-card border border-card-border flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center">
-                      <span className="font-display text-3xl font-bold text-primary">CF</span>
-                    </div>
-                    <h3 className="font-display text-xl font-semibold">Clarance Fernando</h3>
-                    <p className="text-sm text-muted-foreground">Web Developer</p>
-                  </div>
+              <div className="w-64 h-64 md:w-80 md:h-80 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/20 p-2">
+                <div className="w-full h-full rounded-xl overflow-hidden border-2 border-primary/30">
+                  <img 
+                    src={profileImage} 
+                    alt="Clarance Fernando - Web Developer" 
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
               <div className="absolute -bottom-4 -right-4 w-24 h-24 rounded-xl bg-primary/10 border border-primary/20" />
