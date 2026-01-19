@@ -76,15 +76,18 @@ export function Hero() {
           </p>
 
           <div className={`flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 transition-all duration-700 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-            <Button
-              size="lg"
-              className="px-8 gap-2 group"
-              onClick={() => scrollToSection("#projects")}
-              data-testid="button-view-projects"
-            >
-              View Projects
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Button>
+            <div className="relative group">
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-primary via-cyan-400 to-primary rounded-md opacity-75 blur-sm group-hover:opacity-100 animate-beam-rotate" />
+              <Button
+                size="lg"
+                className="relative px-8 gap-2 bg-primary hover:bg-primary"
+                onClick={() => scrollToSection("#projects")}
+                data-testid="button-view-projects"
+              >
+                View Projects
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </div>
             <Button
               size="lg"
               variant="outline"

@@ -288,6 +288,23 @@
     animation: word-rotate 2.5s ease-in-out;
   }
 
+  @keyframes beam-rotate {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .animate-beam-rotate {
+    background-size: 200% 200%;
+    animation: beam-rotate 2s ease-in-out infinite;
+  }
+
   /* Placeholder styling for contentEditable div */
   [contenteditable][data-placeholder]:empty::before {
     content: attr(data-placeholder);
