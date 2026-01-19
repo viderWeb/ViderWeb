@@ -1,5 +1,5 @@
-import { Code2 } from "lucide-react";
 import { SiFacebook, SiLinkedin } from "react-icons/si";
+import logoImage from "@assets/generated_images/viderweb_professional_logo_design.png";
 
 const footerLinks = {
   quickLinks: [
@@ -29,9 +29,19 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           <div>
-            <a href="#" className="flex items-center gap-2 font-display font-bold text-xl mb-4">
-              <Code2 className="h-6 w-6 text-primary" />
-              <span>ViderWeb</span>
+            <a 
+              href="#" 
+              onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="block mb-4"
+            >
+              <img 
+                src={logoImage} 
+                alt="ViderWeb" 
+                className="h-24 w-auto"
+              />
             </a>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
               Professional web development services using Replit and modern technologies. 
