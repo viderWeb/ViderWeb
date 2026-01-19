@@ -38,8 +38,11 @@ export class MemStorage implements IStorage {
   async createContactMessage(insertMessage: InsertContactMessage): Promise<ContactMessage> {
     const id = randomUUID();
     const message: ContactMessage = {
-      ...insertMessage,
       id,
+      name: insertMessage.name,
+      email: insertMessage.email,
+      projectType: insertMessage.projectType ?? null,
+      message: insertMessage.message,
       createdAt: new Date(),
     };
     this.contactMessages.set(id, message);
