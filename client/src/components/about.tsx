@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Award, GraduationCap, Briefcase, Target } from "lucide-react";
-import profileImage from "@assets/stock_images/professional_male_bu_12cc9df7.jpg";
+import profileImage from "@assets/Prof-Pic_1768842450524.jpg";
 
 const credentials = [
   {
