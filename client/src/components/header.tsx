@@ -28,7 +28,7 @@ export function Header() {
         <div className="flex items-center justify-between h-16 gap-4">
           <a
             href="#"
-            className="flex items-center gap-2"
+            className="flex items-center gap-3"
             data-testid="link-logo"
             onClick={(e) => {
               e.preventDefault();
@@ -38,8 +38,12 @@ export function Header() {
             <img 
               src={logoImage} 
               alt="ViderWeb" 
-              className="h-20 w-auto"
+              className="h-12 w-auto"
             />
+            <span className="font-display font-bold text-xl md:text-2xl tracking-tight">
+              <span className="text-primary">VIDER</span>
+              <span>Web</span>
+            </span>
           </a>
 
           <nav className="hidden md:flex items-center gap-8">
