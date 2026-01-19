@@ -38,7 +38,7 @@ export function Header() {
             <img 
               src={logoImage} 
               alt="ViderWeb" 
-              className="h-10 w-auto"
+              className="h-20 w-auto"
             />
           </a>
 
