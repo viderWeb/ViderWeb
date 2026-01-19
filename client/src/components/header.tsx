@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Menu, X, Code2 } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import logoImage from "@assets/generated_images/viderweb_professional_logo_design.png";
 
 const navLinks = [
   { href: "#services", label: "Services" },
@@ -27,15 +28,18 @@ export function Header() {
         <div className="flex items-center justify-between h-16 gap-4">
           <a
             href="#"
-            className="flex items-center gap-2 font-display font-bold text-xl"
+            className="flex items-center gap-2"
             data-testid="link-logo"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
-            <Code2 className="h-6 w-6 text-primary" />
-            <span>ViderWeb</span>
+            <img 
+              src={logoImage} 
+              alt="ViderWeb" 
+              className="h-10 w-auto"
+            />
           </a>
 
           <nav className="hidden md:flex items-center gap-8">
