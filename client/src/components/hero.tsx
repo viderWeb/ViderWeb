@@ -76,14 +76,11 @@ export function Hero() {
           </p>
 
           <div className={`flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 transition-all duration-700 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-            <div className="relative group">
-              <div className="absolute inset-0 rounded-md overflow-hidden">
-                <div className="absolute inset-[-100%] animate-beam-travel bg-[conic-gradient(from_0deg,transparent_0%,transparent_35%,theme(colors.cyan.400)_45%,theme(colors.white)_50%,theme(colors.cyan.400)_55%,transparent_65%,transparent_100%)]" />
-              </div>
-              <div className="absolute inset-[2px] rounded-[5px] bg-primary" />
+            <div className="relative group beam-button">
+              <span className="beam-border" />
               <Button
                 size="lg"
-                className="relative px-8 gap-2 bg-transparent hover:bg-transparent border-0"
+                className="relative px-8 gap-2"
                 onClick={() => scrollToSection("#projects")}
                 data-testid="button-view-projects"
               >
