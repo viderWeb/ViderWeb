@@ -48,15 +48,16 @@ export function Hero() {
           </div>
 
           <h1 className={`font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-            <span className="inline-block min-w-[180px] sm:min-w-[220px] md:min-w-[280px]">
+            <span className="inline-block min-w-[140px] sm:min-w-[180px] md:min-w-[240px] lg:min-w-[300px]">
               <span
                 key={currentWordIndex}
                 className="inline-block text-primary animate-word-rotate"
               >
                 {rotatingWords[currentWordIndex]}
               </span>
-            </span>{" "}
-            Web Development
+            </span>
+            <br className="sm:hidden" />
+            <span className="whitespace-nowrap">Web Development</span>
             <br />
             <span className="text-muted-foreground">with </span>
             <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
