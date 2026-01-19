@@ -77,7 +77,7 @@ export function Hero() {
 
           <div className={`flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 transition-all duration-700 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
             <div className="relative group">
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-primary via-cyan-400 to-primary rounded-md opacity-75 blur-sm group-hover:opacity-100 animate-beam-rotate" />
+              <div className="absolute -inset-0.5 bg-[conic-gradient(from_0deg,hsl(var(--primary))_0%,hsl(var(--primary))_40%,theme(colors.cyan.400)_50%,hsl(var(--primary))_60%,hsl(var(--primary))_100%)] rounded-md opacity-75 blur-sm group-hover:opacity-100 animate-beam-spin" />
               <Button
                 size="lg"
                 className="relative px-8 gap-2 bg-primary hover:bg-primary"

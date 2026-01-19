@@ -288,21 +288,17 @@
     animation: word-rotate 2.5s ease-in-out;
   }
 
-  @keyframes beam-rotate {
+  @keyframes beam-spin {
     0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
+      transform: rotate(0deg);
     }
     100% {
-      background-position: 0% 50%;
+      transform: rotate(360deg);
     }
   }
 
-  .animate-beam-rotate {
-    background-size: 200% 200%;
-    animation: beam-rotate 2s ease-in-out infinite;
+  .animate-beam-spin {
+    animation: beam-spin 2s linear infinite;
   }
 
   /* Placeholder styling for contentEditable div */
